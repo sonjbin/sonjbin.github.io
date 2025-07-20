@@ -18,6 +18,18 @@
               <li>{{ desc }}</li>
             {% endfor %}
           </ul>
+
+         {% if project.keywords %}
+            <div class="project-keywords">
+              <span class="keyword-label">Keywords</span>
+              <div class="keyword-badges">
+                {% for keyword in project.keywords %}
+                  <span class="keyword-badge">{{ keyword }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
           {% unless forloop.last %}
             <hr class="thin-line">
           {% endunless %}

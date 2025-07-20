@@ -275,6 +275,62 @@ p.quote {
   line-height: 1.5;
 }
 
+.project-keywords {
+  margin-top: 8px;
+}
+
+.keyword-label {
+  font-size: 1.5rem;
+  font-weight: 600; 
+  color: #222;
+  display: block;
+  margin-bottom: 4px;
+  font-style: italic;
+}
+
+.dark .keyword-label {
+  color: #e0e0e0;
+}
+
+.keyword-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+
+
+
+.keyword-badge {
+  display: inline-block;
+  background-color: #e0f0ff;
+  color: #003b5f;
+  font-size: 1.2rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #a0cbe8;
+  font-style: italic;
+  cursor: default;
+}
+.dark .keyword-badge {
+  background-color: #fdf1cd;
+  color: #000000;
+  border: 1px solid #fae39e;
+}
+
+.keyword-badge:hover {
+  background-color: #d0e8ff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transform: scale(1.05);
+}
+
+.dark .keyword-badge:hover {
+  background-color: #f0e0a0;
+  color: #000000;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+
 @media (max-width: 768px) {
   .row.clearfix.layout {
     display: flex;
