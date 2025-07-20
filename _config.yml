@@ -81,9 +81,9 @@ content:
               - "<b>Contribution</b>: Continually improved large-scale VLMs through efficient fine-tuning using LoRA and DeepSpeed ZeRO. Demonstrated that preference optimization is more effective than supervised fine-tuning (SFT) for learning information extraction tasks with less than 10 image-answer pairs."
               - "<b>Result</b>: Improved key-value extraction recognition rate from 65% to 90% using preference optimization with only 3 data samples per document."
             keywords:
+              - Vision-Language Model 
               - Continual Learning
               - Preference Optimization
-              - Vision-Language Model
           - title: Domain Specific Vision-Language Model for Information Extraction
             period: Aug. 2024 - Feb. 2025
             description:
