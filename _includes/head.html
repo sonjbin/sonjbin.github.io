@@ -6,6 +6,25 @@
   <title>{{ site.name }} | {{ site.title }}</title>
   {%- seo title=false -%}
 
+  {%- if site.darkmode -%}
+  <script>
+    (function () {
+      var savedTheme = null;
+
+      try {
+        savedTheme = localStorage.getItem('theme');
+      } catch (error) {
+        // Continue with the browser preference when storage is unavailable.
+      }
+
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var useDarkMode = savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark);
+
+      document.documentElement.classList.toggle('dark', useDarkMode);
+    }());
+  </script>
+  {%- endif -%}
+
   <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
   <link rel="shortcut icon" type="image/x-icon" href="{{ site.favicon | default: '/assets/favicon.ico' | relative_url }}">
 

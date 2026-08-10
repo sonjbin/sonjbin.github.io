@@ -1,7 +1,9 @@
 <div class="container header-container">
+  {%- if site.darkmode -%}
   <button id="dark-mode-toggle" class="dark-mode-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-    <span id="mode-icon" aria-hidden="true">☀️</span>
-  </button>  
+    <span class="mode-icon" aria-hidden="true"></span>
+  </button>
+  {%- endif -%}
   
   <div class="row">
     <div class="col-xs-12 col-sm-6 col-md-6 col-lg-8 header-left">

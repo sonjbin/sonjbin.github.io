@@ -1,45 +1,58 @@
 document.addEventListener('DOMContentLoaded', function () {
   const toggleButton = document.getElementById('dark-mode-toggle');
-  const modeIcon = document.getElementById('mode-icon');
   const html = document.documentElement;
+  const colorSchemeQuery = window.matchMedia
+    ? window.matchMedia('(prefers-color-scheme: dark)')
+    : null;
 
-  function updateIcon() {
-    const isDarkMode = html.classList.contains('dark');
+  if (!toggleButton) {
+    return;
+  }
 
-    if (isDarkMode) {
-      modeIcon.textContent = '☀️';
-    } else {
-      modeIcon.textContent = '🌙';
+  function getSavedTheme() {
+    try {
+      return localStorage.getItem('theme');
+    } catch (error) {
+      return null;
     }
+  }
+
+  function saveTheme(theme) {
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (error) {
+      // The selected theme still applies for the current page.
+    }
+  }
+
+  function updateToggle() {
+    const isDarkMode = html.classList.contains('dark');
 
     toggleButton.setAttribute('aria-pressed', isDarkMode.toString());
     toggleButton.setAttribute('aria-label', isDarkMode ? 'Switch to light mode' : 'Switch to dark mode');
   }
 
-  const savedTheme = localStorage.getItem('theme');
-
-  if (savedTheme === 'dark') {
-    html.classList.add('dark');
-  } else if (savedTheme === 'light') {
-    html.classList.remove('dark');
-  } else {
-    // 저장된 테마가 없으면 브라우저 다크모드 감지
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      html.classList.add('dark');
-    } else {
-      html.classList.remove('dark');
-    }
-  }
-  updateIcon();
+  updateToggle();
 
   toggleButton.addEventListener('click', () => {
-    if (html.classList.contains('dark')) {
-      html.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    } else {
-      html.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    }
-    updateIcon();
+    const isDarkMode = html.classList.toggle('dark');
+
+    saveTheme(isDarkMode ? 'dark' : 'light');
+    updateToggle();
   });
+
+  function handleColorSchemeChange(event) {
+    if (getSavedTheme() === null) {
+      html.classList.toggle('dark', event.matches);
+      updateToggle();
+    }
+  }
+
+  if (colorSchemeQuery) {
+    if (colorSchemeQuery.addEventListener) {
+      colorSchemeQuery.addEventListener('change', handleColorSchemeChange);
+    } else {
+      colorSchemeQuery.addListener(handleColorSchemeChange);
+    }
+  }
 });
