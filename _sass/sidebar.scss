@@ -98,6 +98,16 @@ html.dark .sidebar a[aria-current="location"] {
   background-color: #3a3a3a;
 }
 
+@media print {
+  .page-container {
+    display: block;
+  }
+
+  .main-container {
+    margin-left: 0;
+  }
+}
+
 @media (max-width: 768px) {
   .page-container {
     flex-direction: column;

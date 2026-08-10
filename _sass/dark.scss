@@ -114,3 +114,42 @@ html.dark .company-title {
     padding: 6px 12px;
   }
 }
+
+@media print {
+  html.dark body,
+  html.dark .main-container,
+  html.dark .layout,
+  html.dark .details,
+  html.dark .content {
+    background-color: #ffffff;
+    color: #333333;
+  }
+
+  html.dark a {
+    color: #0F4C81;
+  }
+
+  html.dark .company-title {
+    color: #222222;
+  }
+
+  html.dark .with-vertical-line {
+    background-color: #ffffff;
+    border-left-color: #0F4C81;
+  }
+
+  html.dark .company-period,
+  html.dark .project-period {
+    color: #666666;
+  }
+
+  html.dark .project-description-label {
+    color: #0F4C81;
+  }
+
+  html.dark .keyword-label,
+  html.dark .list-container .layout .details p,
+  html.dark .footer-container p {
+    color: #5f6b7a;
+  }
+}

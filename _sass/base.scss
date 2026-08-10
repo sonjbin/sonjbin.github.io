@@ -206,6 +206,10 @@ body {
 }
 
 @media print {
+  .header-container {
+    margin-top: 0;
+  }
+
   a[href]:after {
     content: none !important;
   }
