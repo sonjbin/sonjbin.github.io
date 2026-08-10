@@ -1,5 +1,5 @@
 {% for item in include.content %}
-  <div class="row clearfix layout layout-{{item.layout | default: 'left'}} border-{{item.border | default: 'no'}}">
+  <article class="row clearfix layout layout-{{item.layout | default: 'left'}} border-{{item.border | default: 'no'}}">
     <div class="col-xs-12 col-sm-4 col-md-3 col-print-12 details">
       <h3 class="item-title" id="{{ item.title | append: '-' | append: item.sub_title | slugify }}">{{ item.title | escape }}</h3>
       {%- if item.sub_title -%}<p><em>{{ item.sub_title | escape }}</em></p>{%- endif -%}
@@ -26,5 +26,5 @@
       {%- endif -%}
       {{ item.description | strip | markdownify }}
     </div>
-  </div>
+  </article>
 {% endfor %}

@@ -44,6 +44,51 @@
   h3 {
     margin-bottom: 0;
   }
+
+  .layout {
+    margin-top: 0;
+    margin-bottom: 2.4rem;
+    padding-bottom: 2.4rem;
+    border-bottom: 1px solid #e2e8f0;
+
+    &:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .details {
+      justify-content: flex-start;
+
+      p {
+        color: #5f6b7a;
+        line-height: 1.45;
+      }
+
+      em {
+        font-style: normal;
+        font-weight: 500;
+      }
+    }
+
+    .content {
+      > :first-child {
+        margin-top: 0;
+      }
+
+      > :last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+html.dark .list-container .layout {
+  border-bottom-color: #444;
+
+  .details p {
+    color: #c2c7cf;
+  }
 }
 
 .border-weak  {
