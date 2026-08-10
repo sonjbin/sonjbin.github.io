@@ -1,17 +1,17 @@
 {% for company in include.content %}
   <div class="company-block row">
     <div class="col-sm-3 company-left">
-      <h4 class="company-title">{{ company.company }}</h4>
+      <h3 class="company-title" id="{{ company.company | append: '-' | append: company.period | slugify }}">{{ company.company | escape }}</h3>
       {% if company.period %}
-        <p class="company-period">{{ company.period }}</p>
+        <p class="company-period">{{ company.period | escape }}</p>
       {% endif %}
     </div>
     <div class="col-sm-9 company-right">
       {% for project in company.projects %}
         <div class="project-item with-vertical-line">
-          <p><b class="project-title">{{ project.title }}</b></p>
+          <h4 class="project-title" id="{{ project.title | slugify }}">{{ project.title | escape }}</h4>
           {% if project.period %}
-            <p class="project-period">{{ project.period }}</p>
+            <p class="project-period">{{ project.period | escape }}</p>
           {% endif %}
           <ul class="project-description">
             {% for desc in project.description %}
@@ -24,7 +24,7 @@
               <span class="keyword-label">Keywords</span>
               <div class="keyword-badges">
                 {% for keyword in project.keywords %}
-                  <span class="keyword-badge">{{ keyword }}</span>
+                  <span class="keyword-badge">{{ keyword | escape }}</span>
                 {% endfor %}
               </div>
             </div>

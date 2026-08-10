@@ -3,9 +3,11 @@ document.addEventListener('DOMContentLoaded', function() {
     anchor.addEventListener('click', function (e) {
       e.preventDefault();
       
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       document.querySelector(this.getAttribute('href')).scrollIntoView({
-        behavior: 'smooth'
+        behavior: reduceMotion ? 'auto' : 'smooth'
       });
     });
   });
-}); 
+});

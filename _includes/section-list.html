@@ -1,10 +1,10 @@
 {% for item in include.content %}
   <div class="row clearfix layout layout-{{item.layout | default: 'left'}} border-{{item.border | default: 'no'}}">
     <div class="col-xs-12 col-sm-4 col-md-3 col-print-12 details">
-      <h4 id="{{ item.title | slugify }}">{{ item.title }}</h4>
-      {%- if item.sub_title -%}<p><em>{{ item.sub_title }}</em></p>{%- endif -%}
+      <h3 class="item-title" id="{{ item.title | append: '-' | append: item.sub_title | slugify }}">{{ item.title | escape }}</h3>
+      {%- if item.sub_title -%}<p><em>{{ item.sub_title | escape }}</em></p>{%- endif -%}
       {%- if item.authors -%}<p>{{ item.authors }}</p>{%- endif -%}
-      {%- if item.caption -%}<p>{{ item.caption }}</p>{%- endif -%}
+      {%- if item.caption -%}<p>{{ item.caption | escape }}</p>{%- endif -%}
 
       {%- if item.link -%}
         {% include a.html href=item.link class="link" %}
@@ -15,7 +15,7 @@
       <p class="no-print aditional-links">
         {% for link in item.additional_links %}
           {% include a.html href=link.url class="" %}
-            <i class="{{ link.icon }}" title="{{ link.title | escape }}"></i>
+            <i class="{{ link.icon }}" aria-hidden="true"></i>
           </a>
         {% endfor %}
       </p>

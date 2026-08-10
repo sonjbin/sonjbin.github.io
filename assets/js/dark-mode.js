@@ -4,11 +4,16 @@ document.addEventListener('DOMContentLoaded', function () {
   const html = document.documentElement;
 
   function updateIcon() {
-    if (html.classList.contains('dark')) {
+    const isDarkMode = html.classList.contains('dark');
+
+    if (isDarkMode) {
       modeIcon.textContent = '☀️';
     } else {
       modeIcon.textContent = '🌙';
     }
+
+    toggleButton.setAttribute('aria-pressed', isDarkMode.toString());
+    toggleButton.setAttribute('aria-label', isDarkMode ? 'Switch to light mode' : 'Switch to dark mode');
   }
 
   const savedTheme = localStorage.getItem('theme');
@@ -37,4 +42,4 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     updateIcon();
   });
-}); 
+});

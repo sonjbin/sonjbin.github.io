@@ -35,9 +35,8 @@
   margin-bottom: 20px;
   display: block;
   border-radius: 100px;
-  background-size: cover;
-  background-position: center 20%;
-  background-repeat: no-repeat;
+  object-fit: cover;
+  object-position: center 20%;
   border: 0.5px solid #636161;
 }
 
@@ -208,6 +207,9 @@ p.quote {
   color: #222;
   margin: 0;
   white-space: nowrap;
+  text-align: left;
+  border: 0;
+  padding: 0;
 }
 
 .company-right {
@@ -234,6 +236,8 @@ p.quote {
 .project-title {
   font-size: 1.1em;
   font-weight: bold;
+  line-height: 1.6;
+  margin: 0;
 }
 
 .thin-line {
