@@ -148,7 +148,10 @@ content:
       - layout: top
         title: Time-Aware Representation Learning for Time-Sensitive Question Answering
         sub_title: "Findings of the Association for Computational Linguistics: EMNLP 2023 (EMNLP-Findings 2023, Short)"
-        authors: '<b>Jungbin Son*</b>, Alice Oh'
+        authors:
+          - name: Jungbin Son*
+            featured: true
+          - name: Alice Oh
        # caption: 2023 EMNLP Findings
         # link: [Click me](http://www.google.com)
         description: |
@@ -165,7 +168,11 @@ content:
       - layout: top
         title: An Efficient and Effective Document Deduplication by Using Similarity-Based Clustering
         sub_title: Korea Computer Congress 2021 (KCC 2021, 1577-1579.)
-        authors: '<b>Jungbin Son*</b>, Sunkyoung Kim, Minsoo Kim'
+        authors:
+          - name: Jungbin Son*
+            featured: true
+          - name: Sunkyoung Kim
+          - name: Minsoo Kim
        # caption: 2023 EMNLP Findings
         # link: [Click me](http://www.google.com)
         description: |
