@@ -191,19 +191,31 @@ html.dark .list-container .layout {
 }
 
 .footer-container {
-  margin-top:100px;
+  margin-top: 6rem;
+  padding-top: 2.4rem;
+  padding-bottom: 2.4rem;
+  border-top: 1px solid #e2e8f0;
 }
 
 .footer-container p {
+  margin-bottom: 0;
+  color: #5f6b7a;
+  font-size: 1.4rem;
   text-align: center;
-  font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .footer-container a {
   color: inherit;
-  font-style: italic;
-  font-weight: 300;
+  font-weight: 500;
+}
+
+html.dark .footer-container {
+  border-top-color: #444;
+}
+
+html.dark .footer-container p {
+  color: #c2c7cf;
 }
 
 .page-content {
