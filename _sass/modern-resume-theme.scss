@@ -118,11 +118,6 @@ html.dark .list-container .layout {
   font-weight: 500;
 }
 
-.border-weak  {
-  padding-bottom: 8px;
-  border-bottom: dashed 1px #CCCCCC;
-}
-
 .layout {
   margin-top: 3rem;
   display: flex;
@@ -247,19 +242,6 @@ html.dark .footer-container p {
 
 .page-content {
   padding: 0;
-}
-
-.contact a {
-  line-height: 50px;
-  margin-left: 30px;
-  color: #BBBBBB;
-  -webkit-transition: color 0.4s ease;
-  -moz-transition: color 0.4s ease;
-  transition: color 0.4s ease;
-}
-
-.contact a:hover {
-  color: #4C4C4C;
 }
 
 p.quote {

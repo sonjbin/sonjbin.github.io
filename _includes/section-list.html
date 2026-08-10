@@ -14,13 +14,15 @@
         </a>
       {%- endif -%}
 
-      <p class="no-print aditional-links">
+      {%- if item.additional_links -%}
+      <div class="no-print additional-links">
         {% for link in item.additional_links %}
           {% include a.html href=link.url class="" %}
             <i class="{{ link.icon }}" aria-hidden="true"></i>
           </a>
         {% endfor %}
-      </p>
+      </div>
+      {%- endif -%}
     </div>
     <div class="col-xs-12 col-sm-8 col-md-9 col-print-12 content">
       {%- if item.quote -%}
