@@ -50,7 +50,7 @@ googlescholar_username: sJdNmXAAAAAJ
 
 # About Section
 # about_title: About Me (Use this to override about section title)
-about_profile_image: images/jungbin_son.jpg #Directory of profile image (eg. images/profile.jpg)
+about_profile_image: images/jungbin_son.webp #Directory of profile image (eg. images/profile.jpg)
 about_content: | # this will include new lines to allow paragraphs
     Hi, I'm Jungbin Son, a machine learning engineer specializing in <mark>natural language processing</mark> and <mark>computer vision</mark>.
     I focus on developing multi-modal large language models (MLLMs) for understanding document images and extracting structured information like key-value pairs and tables.
@@ -66,7 +66,6 @@ about_content: | # this will include new lines to allow paragraphs
 #   - Lists
 #   - Tables
 #   - <a href="google.com">Links</a>
-#   - Images ![alt text](/images/landscape-trees.jpg "Trees")
 
 content:
   - title: Work Experience
