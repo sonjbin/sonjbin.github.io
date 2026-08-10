@@ -155,10 +155,13 @@ content:
             - We addressed the problem that QA models could not understand time by 
             training with a new task and synthetic data. The model trained with Time-Context 
             dependent Span Extraction (TCSE) outperforms baseline models up to 8.5 of the F1-score in the TimeQA dataset.
-            
-
-              <a href="https://aclanthology.org/2023.findings-emnlp.6/" class="btn" target="_blank" rel="noopener noreferrer">Paper</a>
-              <a href="https://github.com/sonjbin/TCQA" class="btn" target="_blank" rel="noopener noreferrer">Code</a>
+        action_links:
+          - text: Paper
+            url: https://aclanthology.org/2023.findings-emnlp.6/
+            aria_label: View Time-Aware Representation Learning paper
+          - text: Code
+            url: https://github.com/sonjbin/TCQA
+            aria_label: View Time-Aware Representation Learning code
       - layout: top
         title: An Efficient and Effective Document Deduplication by Using Similarity-Based Clustering
         sub_title: Korea Computer Congress 2021 (KCC 2021, 1577-1579.)
@@ -169,9 +172,10 @@ content:
              - We analyzed methods of calculating a similarity between Korean news 
              data and implemented deduplicate algorithm using clustering. 
              The proposed method achieved 380 times faster runtime than previous deduplication algorithms, and it achieved 4% accuracy improvement.
-            
-               <a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10583367" class="btn" target="_blank" rel="noopener noreferrer">Paper</a>
-            
+        action_links:
+          - text: Paper
+            url: https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10583367
+            aria_label: View Document Deduplication paper
   - title: Education
     layout: list
     content:
@@ -184,14 +188,13 @@ content:
         description: | # this will include new lines to allow paragraphs
           I conducted research on **time-sensitive question answering**, which is one of the most challenging tasks for state-of-the-art language models. 
           I proposed data generation techniques suitable for this task and modeling methods using contrastive learning.
-
-          <div class="link-group">
-            <span class="link-label">Lab:</span>
-            <a href="https://uilab.kr/" class="btn" target="_blank" rel="noopener noreferrer">UILab</a>
-            
-            <span class="link-label">Advisor:</span>
-            <a href="https://aliceoh9.github.io/" class="btn" target="_blank" rel="noopener noreferrer">Alice Oh</a>
-          </div>
+        action_links:
+          - prefix: Lab
+            text: UILab
+            url: https://uilab.kr/
+          - prefix: Advisor
+            text: Alice Oh
+            url: https://aliceoh9.github.io/
       - layout: top-left
         title: KAIST
         sub_title: B.S. in Computer Science

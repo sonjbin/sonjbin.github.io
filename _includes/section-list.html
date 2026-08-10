@@ -25,6 +25,16 @@
         <p class="quote">{{ item.quote }}</p>
       {%- endif -%}
       {{ item.description | strip | markdownify }}
+      {%- if item.action_links -%}
+        <div class="item-actions">
+          {%- for link in item.action_links -%}
+            <span class="item-action">
+              {%- if link.prefix -%}<span class="item-action-label">{{ link.prefix | escape }}:</span>{%- endif -%}
+              {% include a.html href=link.url class="btn" aria_label=link.aria_label %}{{ link.text | escape }}</a>
+            </span>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
     </div>
   </article>
 {% endfor %}
