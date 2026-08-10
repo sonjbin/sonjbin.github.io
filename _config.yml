@@ -56,7 +56,7 @@ googlescholar_username: sJdNmXAAAAAJ
 # about_title: About Me (Use this to override about section title)
 about_profile_image: images/jungbin_son.webp #Directory of profile image (eg. images/profile.jpg)
 about_content: | # this will include new lines to allow paragraphs
-    Hi, I'm Jungbin Son, a machine learning engineer specializing in natural language processing and computer vision.
+    Hi, I'm Jungbin Son, a machine learning engineer specializing in **natural language processing** and **computer vision**.
     I focus on developing multi-modal large language models (MLLMs) for understanding document images and extracting structured information like key-value pairs and tables.
 
     My work spans from designing models that combine vision and text to deploying them efficiently using VLLM-based inference frameworks.
