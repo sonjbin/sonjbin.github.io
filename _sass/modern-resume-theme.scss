@@ -332,37 +332,39 @@ p.quote {
 
 
 @media (max-width: 768px) {
+  .company-block {
+    flex-direction: column;
+  }
+
+  .company-left,
+  .company-right {
+    width: 100%;
+  }
+
+  .company-right {
+    padding-left: 15px;
+  }
+
   .row.clearfix.layout {
     display: flex;
-    flex-direction: column; /* 기존 row에서 column으로 변경 */
-    flex-wrap: nowrap; /* 줄바꿈 방지 */
+    flex-direction: column;
+    flex-wrap: nowrap;
   }
 
   .row.clearfix.layout .details {
-    flex: 0 0 auto; /* 비율 대신 자동 크기 */
-    max-width: 100%; /* 전체 너비 사용 */
-    padding-right: 0; /* 패딩 제거 */
-    margin-bottom: 10px; /* 아래 여백 추가 */
+    flex: 0 0 auto;
+    max-width: 100%;
+    padding-right: 0;
+    margin-bottom: 10px;
   }
 
   .row.clearfix.layout .content {
-    flex: 1 1 auto; /* 남은 공간 사용 */
-    max-width: 100%; /* 전체 너비 사용 */
+    flex: 1 1 auto;
+    max-width: 100%;
   }
-}
 
-@media (max-width: 768px) {
-  body {
-    transform: scale(0.8);  /* 화면 80%로 축소 */
-    transform-origin: top left;
-    width: 125%; /* 축소한 만큼 보정 */
-  }
-}
-
-@media (max-width: 480px) {
-  body {
-    transform: scale(0.7);  /* 화면 더 작아지면 70%로 축소 */
-    transform-origin: top left;
-    width: 140%; /* 축소한 만큼 보정 */
+  p,
+  ul {
+    text-align: left;
   }
 }

@@ -1,6 +1,7 @@
 /* 페이지 레이아웃 스타일 */
 .main-container {
   flex: 1;
+  min-width: 0;
   margin-left: 170px;
   background-color: #ffffff;
 }
