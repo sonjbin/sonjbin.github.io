@@ -122,8 +122,11 @@ html.dark .sidebar a[aria-current="location"] {
     display: flex;
     gap: 4px;
     overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x proximity;
     padding: 10px 0;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .sidebar nav ul::-webkit-scrollbar {
@@ -133,6 +136,7 @@ html.dark .sidebar a[aria-current="location"] {
   .sidebar nav ul li {
     flex: 0 0 auto;
     margin: 0;
+    scroll-snap-align: start;
   }
 
   .sidebar nav ul li a,

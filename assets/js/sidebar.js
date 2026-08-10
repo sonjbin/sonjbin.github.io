@@ -1,9 +1,41 @@
 document.addEventListener('DOMContentLoaded', function() {
   const links = Array.from(document.querySelectorAll('.sidebar a[href^="#"]'));
+  const navList = document.querySelector('.sidebar nav ul');
+  const mobileNavigation = window.matchMedia('(max-width: 768px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function revealActiveLink(activeLink) {
+    if (!navList || !mobileNavigation.matches) {
+      return;
+    }
+
+    const listBounds = navList.getBoundingClientRect();
+    const linkBounds = activeLink.getBoundingClientRect();
+    const isVisible = linkBounds.left >= listBounds.left && linkBounds.right <= listBounds.right;
+
+    if (isVisible) {
+      return;
+    }
+
+    const targetPosition = navList.scrollLeft
+      + linkBounds.left
+      - listBounds.left
+      - (navList.clientWidth - linkBounds.width) / 2;
+
+    navList.scrollTo({
+      left: Math.max(0, targetPosition),
+      behavior: reducedMotion.matches ? 'auto' : 'smooth'
+    });
+  }
 
   function setActiveLink(activeLink) {
+    if (!activeLink) {
+      return;
+    }
+
     links.forEach(link => link.removeAttribute('aria-current'));
     activeLink.setAttribute('aria-current', 'location');
+    revealActiveLink(activeLink);
   }
 
   links.forEach(link => {
