@@ -110,3 +110,12 @@ html.dark .content {
 html.dark .company-title {
   color: #f0f0f0;
 }
+
+@media (max-width: 768px) {
+  .dark-mode-toggle {
+    top: 9px;
+    right: 12px;
+    left: auto;
+    padding: 6px 12px;
+  }
+}

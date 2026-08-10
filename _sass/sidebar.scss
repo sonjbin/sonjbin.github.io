@@ -53,15 +53,21 @@ html .sidebar {
   text-decoration: none;
   color: #333;
   font-size: 16px;
-  transition: color 0.3s ease;
+  border-radius: 6px;
+  transition: color 0.3s ease, background-color 0.3s ease;
   display: block;
 }
 
 .sidebar nav ul li a:hover {
   color: #007BFF;
-  transform: scale(1.15);
-  transition: transform 0.2s ease;
-  
+}
+
+.sidebar nav ul li a[aria-current="location"] {
+  color: #0F4C81;
+  background-color: #e0f0ff;
+  padding: 6px 8px;
+  margin-left: -8px;
+  font-weight: 700;
 }
 
 /* 다크모드 스타일 */
@@ -85,12 +91,56 @@ html.dark .sidebar a {
 
 html.dark .sidebar a:hover {
   color: #2585d8;
-} 
+}
+
+html.dark .sidebar a[aria-current="location"] {
+  color: #F5F0E1;
+  background-color: #3a3a3a;
+}
 
 @media (max-width: 768px) {
-  .sidebar-container,
-  .sidebar {
+  .page-container {
+    flex-direction: column;
+  }
+
+  .sidebar-container {
+    width: 100%;
+    padding: 0 64px 0 12px;
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  html .sidebar {
+    margin: 0;
+    position: static;
+    padding: 0;
+  }
+
+  .sidebar nav ul {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 10px 0;
+    scrollbar-width: none;
+  }
+
+  .sidebar nav ul::-webkit-scrollbar {
     display: none;
+  }
+
+  .sidebar nav ul li {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  .sidebar nav ul li a,
+  .sidebar nav ul li a[aria-current="location"] {
+    padding: 7px 9px;
+    margin: 0;
+    font-size: 14px;
+    white-space: nowrap;
   }
 
   .main-container {

@@ -1,10 +1,11 @@
 <div class="sidebar">
-  <nav>
+  <nav aria-label="Profile sections">
     <ul>
-      <li><a href="#about-me">About Me</a></li>
-      <li><a href="#work-experience">Work Experience</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#education">Education</a></li>
+      {%- assign about_title = site.about_title | default: 'About Me' -%}
+      <li><a href="#{{ about_title | slugify }}" aria-current="location">{{ about_title | escape }}</a></li>
+      {%- for section in site.content -%}
+      <li><a href="#{{ section.title | slugify }}">{{ section.title | escape }}</a></li>
+      {%- endfor -%}
     </ul>
   </nav>
-</div> 
+</div>
