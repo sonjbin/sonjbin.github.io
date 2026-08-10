@@ -1,5 +1,9 @@
 # Site
-repository: Git repository where your resume will be hosted, only required if you are hosting on GitHub (eg. sproogen/modern-resume-theme)
+repository: sonjbin/sonjbin.github.io
+url: https://sonjbin.github.io
+baseurl: ""
+lang: en
+description: Machine learning engineer specializing in vision-language models, document AI, OCR, information extraction, and scalable model serving.
 # favicon: Directory of your favicon (eg. images/favicon.ico)(optional)
 
 # Content configuration version
@@ -7,7 +11,7 @@ version: 2
 
 # Personal info
 name: Jungbin Son 
-title: Machine learning engineer
+title: Machine Learning Engineer
 email: sonjbin@gmail.com
 # email_title: Email (Email title override)
 # phone: 010-9242-0995
@@ -212,9 +216,9 @@ sass:
   style: compressed
 
 plugins:
- - jekyll-seo-tag
+- jekyll-seo-tag
 
-exclude : [
+exclude: [
   "Gemfile",
   "Gemfile.lock",
   "node_modules",
@@ -226,8 +230,3 @@ exclude : [
   "scripts/",
   "docker-compose.yml",
   ]
-  
-sass:
-  sass_dir: _sass
-  style: compressed
-  syntax: :scss
