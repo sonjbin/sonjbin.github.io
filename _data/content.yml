@@ -1,0 +1,130 @@
+- title: Work Experience
+  layout: grouped
+  content:
+    - company: Lomin
+      period: Oct. 2023 - Present
+      projects:
+        - title: Continual Training of VLMs with Preference Optimization
+          period: Mar. 2025 - present
+          description:
+            - label: Contribution
+              text: Continually improved large-scale VLMs through efficient fine-tuning using LoRA and DeepSpeed ZeRO. Demonstrated that preference optimization is more effective than supervised fine-tuning (SFT) for learning information extraction tasks with less than 10 image-answer pairs.
+            - label: Result
+              text: Improved key-value extraction recognition rate from 65% to 90% using preference optimization with only 3 data samples per document.
+          keywords:
+            - Vision-Language Model
+            - Continual Learning
+            - Preference Optimization
+        - title: Domain Specific Vision-Language Model for Information Extraction
+          period: Aug. 2024 - Feb. 2025
+          description:
+            - label: Contribution
+              text: Fine-tuned a VLM for unstructured trade documents using task-specific prompting, pseudo-labeling, and efficient training techniques.
+            - label: Result
+              text: Achieved 96% average recognition accuracy across 12 types of trade documents.
+          keywords:
+            - sVLM
+            - Visual Grounding
+            - vLLM Serving
+        - title: Table Recognition & Model Serving Pipeline
+          period: Apr. 2024 - Jul. 2024
+          description:
+            - label: Contribution
+              text: Developed a scalable pipeline for table recognition, proposed a novel bbox sorting algorithm, and served the model using Triton Inference Server.
+            - label: Result
+              text: Successfully deployed models with real-time inference capability.
+          keywords:
+            - Table Recognition
+            - Inference Pipeline
+        - title: End-to-End OCR Modeling
+          period: Feb. 2024 - Mar. 2024
+          description:
+            - label: Contribution
+              text: Designed end-to-end OCR systems for instrument panel and license plate recognition.
+            - label: Result
+              text: Achieved over 95% recognition accuracy on real-world noisy datasets.
+          keywords:
+            - End-to-End Information Extraction
+        - title: Zero-shot Document Classification Model and System Development
+          period: Jan. 2024 - Mar. 2024
+          description:
+            - label: Contribution
+              text: Pre-trained a Vision Transformer encoder with contrastive learning to distinguish similar and dissimilar documents, enabling zero-shot classification based on reference similarity.
+            - label: Result
+              text: Achieved 96% classification accuracy on 10 types of documents not used in training. Built a system capable of generalized document classification without additional training.
+            - label: Tech Stack
+              text: PyTorch, Document embedding, Contrastive learning
+          keywords:
+            - Zero-Shot Classification
+            - Document Embedding
+            - Contrastive Learning
+        - title: Context-Aware Document Image Classification
+          period: Oct. 2023 - Nov. 2023
+          description:
+            - label: Contribution
+              text: Developed a context-aware document image classification model using multi-task learning, combining document classification and title generation.
+            - label: Result
+              text: Achieved up to an 18% improvement over the baseline, with particularly notable gains on documents with similar layouts.
+          keywords:
+            - Document Image Classification
+            - Multi-Task Learning
+
+- title: Publications
+  layout: list
+  content:
+    - layout: top
+      title: Time-Aware Representation Learning for Time-Sensitive Question Answering
+      sub_title: "Findings of the Association for Computational Linguistics: EMNLP 2023 (EMNLP-Findings 2023, Short)"
+      authors:
+        - name: Jungbin Son*
+          featured: true
+        - name: Alice Oh
+      description: |
+        - We addressed the problem that QA models could not understand time by
+        training with a new task and synthetic data. The model trained with Time-Context
+        dependent Span Extraction (TCSE) outperforms baseline models up to 8.5 of the F1-score in the TimeQA dataset.
+      action_links:
+        - text: Paper
+          url: https://aclanthology.org/2023.findings-emnlp.6/
+          aria_label: View Time-Aware Representation Learning paper
+        - text: Code
+          url: https://github.com/sonjbin/TCQA
+          aria_label: View Time-Aware Representation Learning code
+    - layout: top
+      title: An Efficient and Effective Document Deduplication by Using Similarity-Based Clustering
+      sub_title: Korea Computer Congress 2021 (KCC 2021, 1577-1579.)
+      authors:
+        - name: Jungbin Son*
+          featured: true
+        - name: Sunkyoung Kim
+        - name: Minsoo Kim
+      description: |
+        - We analyzed methods of calculating a similarity between Korean news
+        data and implemented deduplicate algorithm using clustering.
+        The proposed method achieved 380 times faster runtime than previous deduplication algorithms, and it achieved 4% accuracy improvement.
+      action_links:
+        - text: Paper
+          url: https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10583367
+          aria_label: View Document Deduplication paper
+
+- title: Education
+  layout: list
+  content:
+    - layout: top-left
+      title: KAIST
+      sub_title: M.S. in Computer Science
+      caption: Sep. 2021 - Aug. 2023
+      description: |
+        I conducted research on **time-sensitive question answering**, which is one of the most challenging tasks for state-of-the-art language models.
+        I proposed data generation techniques suitable for this task and modeling methods using contrastive learning.
+      action_links:
+        - prefix: Lab
+          text: UILab
+          url: https://uilab.kr/
+        - prefix: Advisor
+          text: Alice Oh
+          url: https://aliceoh9.github.io/
+    - layout: top-left
+      title: KAIST
+      sub_title: B.S. in Computer Science
+      caption: Mar. 2017 - Aug. 2021

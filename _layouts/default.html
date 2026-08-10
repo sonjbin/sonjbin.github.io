@@ -21,7 +21,7 @@
           {%- include about.html -%}
 
           {%- if site.version == 2 -%}
-            {% for section in site.content %}
+            {% for section in site.data.content %}
               <div class="container {{ section.layout }}-container">
                 <h2 class="section-title" id="{{ section.title | slugify }}">{{ section.title | escape }}</h2>
                 {% include {{ section.layout | prepend: "section-" | append: ".html" }} content=section.content %}

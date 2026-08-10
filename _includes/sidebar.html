@@ -3,7 +3,7 @@
     <ul>
       {%- assign about_title = site.about_title | default: 'About Me' -%}
       <li><a href="#{{ about_title | slugify }}" aria-current="location">{{ about_title | escape }}</a></li>
-      {%- for section in site.content -%}
+      {%- for section in site.data.content -%}
       <li><a href="#{{ section.title | slugify }}">{{ section.title | escape }}</a></li>
       {%- endfor -%}
     </ul>
