@@ -15,6 +15,13 @@
     {%- endif -%}
     <div class="{{ 'col-xs-12 ' }}{%- if site.about_profile_image -%}col-sm-8 col-md-9 col-print-12{%- endif -%}">
       {{ site.about_content | strip | markdownify }}
+      {%- if site.about_actions -%}
+        <div class="item-actions about-actions">
+          {%- for action in site.about_actions -%}
+            {% include a.html href=action.url class="btn" aria_label=action.aria_label local=true %}{{ action.text | escape }}</a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </div>

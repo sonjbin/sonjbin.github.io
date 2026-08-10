@@ -56,15 +56,15 @@ googlescholar_username: sJdNmXAAAAAJ
 # about_title: About Me (Use this to override about section title)
 about_profile_image: images/jungbin_son.webp #Directory of profile image (eg. images/profile.jpg)
 about_content: | # this will include new lines to allow paragraphs
-    Hi, I'm Jungbin Son, a machine learning engineer specializing in <mark>natural language processing</mark> and <mark>computer vision</mark>.
+    Hi, I'm Jungbin Son, a machine learning engineer specializing in **natural language processing** and **computer vision**.
     I focus on developing multi-modal large language models (MLLMs) for understanding document images and extracting structured information like key-value pairs and tables.
 
     My work spans from designing models that combine vision and text to deploying them efficiently using VLLM-based inference frameworks.
     I'm especially interested in document language modeling, OCR integration, and scalable model serving for real-world applications.
-
-    <p>
-    <a href="assets/Portfolio_Jungbin_Son_202506.pdf" class="btn" target="_blank" rel="noopener noreferrer">📄 View My Portfolio (KR)</a>
-    </p>
+about_actions:
+  - text: 📄 View My Portfolio (KR)
+    url: assets/Portfolio_Jungbin_Son_202506.pdf
+    aria_label: View my Korean portfolio PDF
 
 # You can even add paragraphs by using empty lines like this and add anything else [markdown](https://www.markdownguide.org/getting-started#what-is-markdown) supports such as
 #   - Lists

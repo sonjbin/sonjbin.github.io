@@ -106,7 +106,8 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-mark {
+mark,
+.intro-container strong {
   padding: 2px 4px;
   font-size: 90%;
   color: #fff;

@@ -95,7 +95,8 @@ html.dark a {
   color: #F5F0E1;
 }
 
-html.dark mark {
+html.dark mark,
+html.dark .intro-container strong {
   background-color: #F5F0E1;
   color: #333333;
 }
