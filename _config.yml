@@ -56,11 +56,10 @@ googlescholar_username: sJdNmXAAAAAJ
 # about_title: About Me (Use this to override about section title)
 about_profile_image: images/jungbin_son.webp #Directory of profile image (eg. images/profile.jpg)
 about_content: | # this will include new lines to allow paragraphs
-    Hi, I'm Jungbin Son, a machine learning engineer specializing in **natural language processing** and **computer vision**.
-    I focus on developing multi-modal large language models (MLLMs) for understanding document images and extracting structured information like key-value pairs and tables.
+    Hi, I'm Jungbin Son, a machine learning engineer specializing in **document AI**, **natural language processing**, and **computer vision**.
+    I develop vision-language models (VLMs) for structured information extraction, from training data construction and model adaptation to evaluation and GPU inference optimization.
 
-    My work spans from designing models that combine vision and text to deploying them efficiently using VLLM-based inference frameworks.
-    I'm especially interested in document language modeling, OCR integration, and scalable model serving for real-world applications.
+    At Lomin, I have developed and deployed document understanding models for diverse industrial documents, with a focus on **generalization to unseen document types**, **reliable extraction**, **data-efficient continual learning**, and **scalable model serving**.
 about_actions:
   - text: 📄 View My Portfolio (KR)
     url: assets/Portfolio_Jungbin_Son_202506.pdf

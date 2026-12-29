@@ -4,27 +4,89 @@
     - company: Lomin
       period: Oct. 2023 - Present
       projects:
-        - title: Continual Training of VLMs with Preference Optimization
-          period: Mar. 2025 - present
+        - title: Confidence Estimation and Serving for Document Information Extraction
+          period: May 2026 - Dec. 2026
           description:
+            - label: Problem
+              text: High extraction accuracy alone could not identify incorrect fields, leaving all results subject to manual review.
             - label: Contribution
-              text: Continually improved large-scale VLMs through efficient fine-tuning using LoRA and DeepSpeed ZeRO. Demonstrated that preference optimization is more effective than supervised fine-tuning (SFT) for learning information extraction tasks with less than 10 image-answer pairs.
+              text: Developed a policy-calibrated verification model that evaluates extracted values against document evidence and extraction instructions. Combined error-aware training data, hidden-state representations, pairwise ranking, and policy optimization; integrated the confidence head into a shared vLLM serving pipeline.
             - label: Result
-              text: Improved key-value extraction recognition rate from 65% to 90% using preference optimization with only 3 data samples per document.
+              text: Achieved 68.1% automatic approval coverage at 1% risk and an AUROC of 0.948. Reduced confidence inference latency from 4.10 s to 1.02 s (4.02×).
           keywords:
-            - Vision-Language Model
+            - Confidence Estimation
+            - Model Calibration
+            - VLM
+            - vLLM Serving
+        - title: VLM-Based Auto-Extraction for Unseen Document Types
+          period: Dec. 2025 - Jun. 2026
+          description:
+            - label: Problem
+              text: Fixed-schema extraction models required additional labeled data or retraining for new document types and extraction instructions.
+            - label: Contribution
+              text: Designed a two-stage schema-to-value extraction pipeline and a staged pseudo-labeling and validation harness to construct approximately 30K training examples, including instruction-following data. Evaluated key-value and table extraction with matching-based metrics.
+            - label: Result
+              text: Improved overall macro F1 from 76.48 to 90.16 across 50 real-world document types, with key-value F1 rising from 76.08 to 92.28 and table F1 from 76.88 to 88.05.
+          keywords:
+            - Document AI
+            - Schema-Guided Extraction
+            - Pseudo-Labeling
+            - Instruction Following
+        - title: Continual Learning of VLMs from User Corrections
+          period: Mar. 2025 - Jun. 2026
+          description:
+            - label: Problem
+              text: Adapting document VLMs to new layouts using limited user-corrected examples required balancing data efficiency and generalization.
+            - label: Contribution
+              text: Compared supervised fine-tuning and preference optimization on small datasets, combining field-focused and full-document examples. Investigated discrepancies between training and serving behavior to improve adaptation.
+            - label: Result
+              text: Reduced extraction errors by 16.1% on an independent evaluation of 54 documents and 2,219 fields. With 10 training documents, improved extraction accuracy from 71.78% to 86.88% on a separate evaluation.
+          keywords:
             - Continual Learning
+            - LoRA
+            - SFT
             - Preference Optimization
-        - title: Domain Specific Vision-Language Model for Information Extraction
-          period: Aug. 2024 - Feb. 2025
+        - title: vLLM Inference Engine Optimization
+          period: Feb. 2026 - Dec. 2026
+          description:
+            - label: Problem
+              text: Long-table generation remained slow even with multi-token prediction due to repeated vocabulary projection and attention operations in the draft model.
+            - label: Contribution
+              text: Implemented dynamic vocabulary pruning for the draft LM head and a Triton-based paged grouped-query attention (GQA) kernel for KV cache access. Preserved the target model's verification path and CUDA Graph compatibility.
+            - label: Result
+              text: Reduced draft LM head latency from 670 µs to 13–18 µs and long-table extraction latency by up to 30.4%.
+          keywords:
+            - vLLM
+            - Speculative Decoding
+            - MTP
+            - Triton
+            - GPU Optimization
+        - title: RAG Pipeline for Long-Document Information Extraction and Comparison
+          period: Mar. 2026 - May 2026
+          description:
+            - label: Problem
+              text: Extracting and comparing fields in long documents required retaining table structure and clause-level context across retrieved chunks.
+            - label: Contribution
+              text: Built a hierarchical, multi-granularity retrieval pipeline indexing text, table summaries, and individual rows while retaining original context. Combined hybrid retrieval and reranking with evidence-aware sequential extraction and source citations.
+            - label: Result
+              text: Achieved 90% field extraction accuracy on real documents, including contracts exceeding 20 pages, compared with a baseline below 50%; integrated the pipeline into Lomin Compare.
+          keywords:
+            - RAG
+            - Hybrid Retrieval
+            - BM25
+            - Reranking
+            - Document Comparison
+        - title: Domain-Specific Lightweight Vision-Language Model for Trade Documents
+          period: Sep. 2024 - Jan. 2025
           description:
             - label: Contribution
-              text: Fine-tuned a VLM for unstructured trade documents using task-specific prompting, pseudo-labeling, and efficient training techniques.
+              text: Developed a lightweight VLM for trade-document information extraction using task-specific prompts, weighted pseudo-label training, and compact special-token bounding-box representations; deployed the model with vLLM.
             - label: Result
-              text: Achieved 96% average recognition accuracy across 12 types of trade documents.
+              text: Achieved 96% average recognition accuracy across 12 trade document types with approximately 2 s inference latency and reduced bounding-box token usage by at least 60%.
           keywords:
             - sVLM
             - Visual Grounding
+            - Pseudo-Labeling
             - vLLM Serving
         - title: Table Recognition & Model Serving Pipeline
           period: Apr. 2024 - Jul. 2024
