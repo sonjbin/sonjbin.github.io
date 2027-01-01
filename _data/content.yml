@@ -8,11 +8,11 @@
           period: May 2026 - Dec. 2026
           description:
             - label: Problem
-              text: High extraction accuracy alone could not identify incorrect fields, leaving all results subject to manual review.
+              text: High extraction accuracy alone could not identify incorrect fields, leaving all results subject to manual review. The goal was to maximize automatic approval coverage while keeping the error rate among approved fields at or below 1%.
             - label: Contribution
-              text: Developed a policy-calibrated verification model that evaluates extracted values against document evidence and extraction instructions. Combined error-aware training data, hidden-state representations, pairwise ranking, and policy optimization; integrated the confidence head into a shared vLLM serving pipeline.
+              text: Developed a decision model that evaluates extracted values against document evidence and extraction instructions, using error-aware training data, hidden-state representations, binary classification, and pairwise ranking. Designed a policy head that adjusts scores and rankings, and integrated the confidence model into shared vLLM serving to reuse common computations.
             - label: Result
-              text: Achieved 68.1% automatic approval coverage at 1% risk and an AUROC of 0.948. Reduced confidence inference latency from 4.10 s to 1.02 s (4.02×).
+              text: Achieved 61.9% automatic approval coverage at 1% risk on a benchmark reflecting real error distributions (49.39% for OpenJev, the strongest public model evaluated), and an AUROC of 0.948 on a balanced benchmark. Reduced confidence inference latency from 4.10 s to 1.02 s (4.02×) and concurrent key-value extraction latency from 5.22 s to 2.42 s.
           keywords:
             - Confidence Estimation
             - Model Calibration
@@ -22,11 +22,11 @@
           period: Dec. 2025 - Jun. 2026
           description:
             - label: Problem
-              text: Fixed-schema extraction models required additional labeled data or retraining for new document types and extraction instructions.
+              text: New document types required users to manually define extraction fields, descriptions, and data types as schemas.
             - label: Contribution
-              text: Designed a two-stage schema-to-value extraction pipeline and a staged pseudo-labeling and validation harness to construct approximately 30K training examples, including instruction-following data. Evaluated key-value and table extraction with matching-based metrics.
+              text: Designed a two-stage VLM pipeline that generates hierarchical schemas and extracts values using document images, OCR, and the selected schema. Built a staged pseudo-labeling and validation harness, and extended Hungarian matching to table-cell evaluation. Constructed approximately 30K follow-up training examples, with about 40% requiring different answers to different instructions for the same document.
             - label: Result
-              text: Improved overall macro F1 from 76.48 to 90.16 across 50 real-world document types, with key-value F1 rising from 76.08 to 92.28 and table F1 from 76.88 to 88.05.
+              text: Improved overall macro F1 from 76.48 to 90.16 across 11 document groups, with key-value F1 rising from 76.08 to 92.28 and table F1 from 76.88 to 88.05. Integrated schema editing and re-extraction into the product.
           keywords:
             - Document AI
             - Schema-Guided Extraction
@@ -36,11 +36,11 @@
           period: Mar. 2025 - Jun. 2026
           description:
             - label: Problem
-              text: Adapting document VLMs to new layouts using limited user-corrected examples required balancing data efficiency and generalization.
+              text: Repeated extraction errors in new document types were difficult to address quickly through large-scale labeling and full-model retraining. The goal was to adapt VLMs with limited user corrections while retaining performance on other fields.
             - label: Contribution
-              text: Compared supervised fine-tuning and preference optimization on small datasets, combining field-focused and full-document examples. Investigated discrepancies between training and serving behavior to improve adaptation.
+              text: Built a pipeline to generate training data from user corrections and compared SFT, DPO, and ORPO. Combined full-document examples with selected corrected fields and evaluated document type, training set size (10–100 documents), LoRA rank, learning rate, and epochs to establish a data-efficient training procedure.
             - label: Result
-              text: Reduced extraction errors by 16.1% on an independent evaluation of 54 documents and 2,219 fields. With 10 training documents, improved extraction accuracy from 71.78% to 86.88% on a separate evaluation.
+              text: With 10 training documents, improved exact match from 71.78% to 86.88% using SFT; additional DPO yielded 86.88% and ORPO yielded 85.89%. The 10-to-100-document accuracy gap was approximately 10 percentage points for the structured dataset and 27 for the unstructured dataset. Established minimum training data guidelines of 10 documents for structured documents and 10 per layout for unstructured documents.
           keywords:
             - Continual Learning
             - LoRA
@@ -52,9 +52,9 @@
             - label: Problem
               text: Long-table generation remained slow even with multi-token prediction due to repeated vocabulary projection and attention operations in the draft model.
             - label: Contribution
-              text: Implemented dynamic vocabulary pruning for the draft LM head and a Triton-based paged grouped-query attention (GQA) kernel for KV cache access. Preserved the target model's verification path and CUDA Graph compatibility.
+              text: Implemented request-specific dynamic vocabulary pruning for the draft LM head and a Triton-based paged grouped-query attention (GQA) kernel for parallel KV cache access. Preserved the target model's verification path and CUDA Graph compatibility.
             - label: Result
-              text: Reduced draft LM head latency from 670 µs to 13–18 µs and long-table extraction latency by up to 30.4%.
+              text: Reduced draft LM head latency from 670 µs to 13–18 µs and accelerated attention by up to 5.68× against FlashAttention 2 at batch size 1. Reduced average processing time by 6.8–11.2% for key-value extraction, 13.6–26.5% for all tables, and 17.0–30.4% for tables with 20 or more rows compared with the existing MTP engine.
           keywords:
             - vLLM
             - Speculative Decoding
@@ -80,9 +80,9 @@
           period: Sep. 2024 - Jan. 2025
           description:
             - label: Contribution
-              text: Developed a lightweight VLM for trade-document information extraction using task-specific prompts, weighted pseudo-label training, and compact special-token bounding-box representations; deployed the model with vLLM.
+              text: Developed a lightweight VLM for trade-document information extraction through OCR pre-training with text and coordinates, domain-specific fine-tuning for structured JSON output, confidence-weighted pseudo-label training, and compact special-token bounding-box representations; deployed the model with vLLM.
             - label: Result
-              text: Achieved 96% average recognition accuracy across 12 trade document types with approximately 2 s inference latency and reduced bounding-box token usage by at least 60%.
+              text: Achieved 96% key-value and table recognition accuracy on trade documents from 12 companies, with an average inference time of 2 s per document. Reduced bounding-box coordinate token usage by at least 60%.
           keywords:
             - sVLM
             - Visual Grounding
